@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Vault | Premium Car Showroom</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #ff5e1a;
+            --orange2: #ff8c42;
+            --dark: #080c14;
+            --dark2: #0d1220;
+            --dark3: #111827;
+            --card: #12192a;
+            --text: #e8edf5;
+            --muted: #7a8598;
+            --border: rgba(255, 94, 26, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0f1c;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--orange);
+            border-radius: 10px;
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s, visibility 0.7s;
+        }
+
+        #preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .pre-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(135deg, var(--orange), var(--orange2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+            animation: pulseGlow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 10px rgba(255, 94, 26, 0.4));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 25px rgba(255, 94, 26, 0.9));
+            }
+        }
+
+        .pre-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .pre-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange), var(--orange2));
+            border-radius: 10px;
+            animation: fillBar 2.8s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        .pre-text {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 20px;
+            background: rgba(8, 12, 20, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 65px;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--orange), var(--orange2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: rgba(255, 255, 255, 0.85);
+            background: none;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.85);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--orange);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 15px rgba(255, 94, 26, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 25px rgba(255, 94, 26, 0.5) !important;
+        }
+
+        .nav-cta::before {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 65px;
+            left: 0;
+            width: 100%;
+            background: rgba(8, 12, 20, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 30px 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            transition: color 0.2s, padding-left 0.2s;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--orange);
+            padding-left: 10px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+            display: flex;
+            align-items: center;
+            padding-top: 65px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 94, 26, 0.12) 0%, transparent 70%);
+            animation: breathe 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 140, 66, 0.08) 0%, transparent 70%);
+            animation: breathe 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 94, 26, 0.15);
+            border: 1px solid var(--border);
+            color: var(--orange);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero-badge i {
+            font-size: 0.7rem;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            line-height: 0.95;
+            letter-spacing: 2px;
+            animation: fadeUp 0.7s ease 0.1s both;
+        }
+
+        .hero-title .line2 {
+            background: linear-gradient(135deg, var(--orange), var(--orange2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-sub {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 22px 0 35px;
+            max-width: 460px;
+            animation: fadeUp 0.7s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.7s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 94, 26, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 94, 26, 0.55);
+        }
+
+        .btn-ghost {
+            border: 2px solid var(--border);
+            color: var(--text);
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 35px;
+            margin-top: 45px;
+            animation: fadeUp 0.7s ease 0.4s both;
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .hero-stat-lbl {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeRight 0.9s ease 0.2s both;
+        }
+
+        @keyframes fadeRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-car-img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(255, 94, 26, 0.15);
+            transition: transform 0.5s;
+        }
+
+        .hero-visual:hover .hero-car-img {
+            transform: scale(1.02);
+        }
+
+        .hero-float-badge {
+            position: absolute;
+            top: 20px;
+            right: -15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hero-float-badge .num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--orange);
+        }
+
+        .hero-float-badge .lbl {
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-float-badge2 {
+            position: absolute;
+            bottom: 30px;
+            left: -20px;
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            border-radius: 16px;
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(255, 94, 26, 0.4);
+            animation: float 4s ease-in-out infinite 1s;
+        }
+
+        .hero-float-badge2 .num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .hero-float-badge2 .lbl {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-hint span {
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-hint i {
+            color: var(--orange);
+            font-size: 0.9rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee-strip {
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            padding: 13px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-inner {
+            display: flex;
+            gap: 50px;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-inner span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .marquee-inner span::after {
+            content: '★';
+            opacity: 0.6;
+            font-size: 0.8rem;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== SECTION BASICS ===== */
+        .section {
+            padding: 90px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(255, 94, 26, 0.12);
+            border: 1px solid var(--border);
+            color: var(--orange);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .accent {
+            color: var(--orange);
+        }
+
+        /* ===== CAR CARDS ===== */
+        #cars {
+            background: var(--dark2);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .car-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            group: true;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 94, 26, 0.1);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+
+        .car-img-wrap {
+            height: 210px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--card) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .car-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .car-card:hover .car-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        .car-body {
+            padding: 20px;
+        }
+
+        .car-make {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .car-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .car-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--orange);
+            letter-spacing: 1px;
+            margin: 6px 0 14px;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 16px;
+        }
+
+        .spec {
+            text-align: center;
+        }
+
+        .spec-val {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .spec-key {
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .car-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .car-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .car-btn-main {
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 94, 26, 0.3);
+        }
+
+        .car-btn-main:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(255, 94, 26, 0.5);
+        }
+
+        .car-btn-sec {
+            border: 1px solid var(--border);
+            color: var(--muted);
+            background: transparent;
+        }
+
+        .car-btn-sec:hover {
+            color: var(--orange);
+            border-color: var(--orange);
+        }
+
+        /* ===== FILTER TABS ===== */
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 9px 22px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--muted);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+            box-shadow: 0 4px 15px rgba(255, 94, 26, 0.35);
+        }
+
+        /* ===== STATS ===== */
+        #stats {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #stats::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 94, 26, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 45px 30px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 94, 26, 0.05);
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(135deg, var(--orange), var(--orange2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+            color: rgba(255, 94, 26, 0.3);
+            margin-bottom: 12px;
+        }
+
+        /* ===== WHY US ===== */
+        #features {
+            background: var(--dark2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 35px 28px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--orange2));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 94, 26, 0.12);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--orange);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--orange);
+            color: white;
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .feature-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        #process {
+            background: var(--dark);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--orange), transparent);
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--orange);
+            background: var(--dark);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .step:hover .step-num {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+            box-shadow: 0 0 30px rgba(255, 94, 26, 0.5);
+            transform: scale(1.1);
+        }
+
+        .step h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        #testimonials {
+            background: var(--dark2);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .testi-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.4s;
+        }
+
+        .testi-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .testi-stars {
+            color: var(--orange);
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .testi-text {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testi-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .testi-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .testi-role {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* ===== BRANDS ===== */
+        #brands {
+            background: var(--dark);
+            padding: 60px 20px;
+        }
+
+        .brands-wrap {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .brand-chip {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 18px 30px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .brand-chip:hover {
+            color: var(--orange);
+            border-color: var(--border);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FINANCING ===== */
+        #financing {
+            background: var(--dark2);
+        }
+
+        .fin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .fin-visual {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fin-visual::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 94, 26, 0.15), transparent);
+            border-radius: 50%;
+        }
+
+        .fin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .fin-row:last-child {
+            border: none;
+        }
+
+        .fin-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .fin-val {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .fin-val.highlight {
+            color: var(--orange);
+        }
+
+        .fin-content h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .fin-content p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .fin-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .fin-points li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.875rem;
+        }
+
+        .fin-points li i {
+            color: var(--orange);
+            width: 16px;
+        }
+
+        /* ===== GALLERY ===== */
+        #gallery {
+            background: var(--dark);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 220px 220px;
+            gap: 14px;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(255, 94, 26, 0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        /* ===== LOCATION ===== */
+        #location {
+            background: var(--dark2);
+        }
+
+        .loc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .map-wrap {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: invert(0.9) hue-rotate(180deg);
+        }
+
+        .loc-info {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .loc-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .loc-item:last-child {
+            border: none;
+        }
+
+        .loc-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 94, 26, 0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orange);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .loc-text strong {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: 3px;
+        }
+
+        .loc-text span {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--orange) 0%, #c73d00 100%);
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+
+        .newsletter-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 3px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .newsletter-section p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 22px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 0.875rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form button {
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            background: white;
+            color: var(--orange);
+            font-weight: 800;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== POPUP ===== */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 40px 35px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .popup-overlay.active .popup-box {
+            transform: scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            background: rgba(255, 94, 26, 0.2);
+            color: var(--orange);
+        }
+
+        .popup-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(255, 94, 26, 0.4);
+        }
+
+        .popup-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .popup-box p {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .popup-input {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .popup-input:focus {
+            border-color: var(--orange);
+        }
+
+        .popup-input::placeholder {
+            color: var(--muted);
+        }
+
+        .popup-submit {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            color: white;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 94, 26, 0.4);
+        }
+
+        .popup-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(255, 94, 26, 0.55);
+        }
+
+        /* Floating button */
+        .float-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--orange), #e04c0a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(255, 94, 26, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 14px 35px rgba(255, 94, 26, 0.65);
+        }
+
+        .float-btn::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 94, 26, 0.4);
+            animation: ping 2s ease-out infinite;
+        }
+
+        @keyframes ping {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 95px;
+            right: 25px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #25d366, #1fa85a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.7);
+        }
+
+        .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(37, 211, 102, 0.4);
+            animation: pingGreen 2s ease-out infinite;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(80px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pingGreen {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 50px 20px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 250px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--orange);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            padding: 4px 0;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* ===== SCROLL ANIMATION CLASSES ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s !important;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s !important;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s !important;
+        }
+
+        .delay-4 {
+            transition-delay: 0.4s !important;
+        }
+
+        .delay-5 {
+            transition-delay: 0.5s !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px) {
+
+            .fin-grid,
+            .loc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 2;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+        }
+
+        @media(max-width:768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 20px 70px;
+            }
+
+            .hero-text {
+                order: 1;
+                text-align: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: 2;
+            }
+
+            .hero-float-badge {
+                right: -5px;
+                top: 10px;
+            }
+
+            .hero-float-badge2 {
+                left: -5px;
+                bottom: 15px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 1;
+            }
+
+            .fin-grid,
+            .loc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media(max-width:480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-tabs {
+                gap: 8px;
+            }
+
+            .filter-tab {
+                padding: 7px 16px;
+                font-size: 0.75rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="pre-logo">VelocityVault</div>
+        <div class="pre-bar">
+            <div class="pre-fill"></div>
+        </div>
+        <div class="pre-text">Loading Premium Rides</div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="logo">Velocity<span>Vault</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#cars">Models</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#" class="nav-cta" id="navOfferBtn">🔥 Get Offer</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">🏠 Home</a>
+        <a href="#cars">🚗 Models</a>
+        <a href="#process">⚙️ How It Works</a>
+        <a href="#features">⭐ Why Us</a>
+        <a href="#financing">💰 Financing</a>
+        <a href="#testimonials">💬 Reviews</a>
+        <a href="#location">📍 Location</a>
+        <a href="#" id="mobileOfferBtn">🔥 Hot Offers</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <div class="hero-badge"><i class="fas fa-bolt"></i> Pakistan's #1 Premium Showroom</div>
+                <h1 class="hero-title">
+                    DRIVE YOUR<br>
+                    <span class="line2">DREAM CAR</span><br>
+                    TODAY
+                </h1>
+                <p class="hero-sub">Exclusive luxury & performance vehicles — tailored financing, 5-year warranty, and
+                    doorstep test drives. Where passion meets asphalt.</p>
+                <div class="hero-btns">
+                    <a href="#cars" class="btn btn-primary"><i class="fas fa-car"></i> Explore Fleet</a>
+                    <a href="#" class="btn btn-ghost" id="heroOfferBtn"><i class="fas fa-gift"></i> Get Offer</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">500+</div>
+                        <div class="hero-stat-lbl">Cars Sold</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">98%</div>
+                        <div class="hero-stat-lbl">Satisfaction</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">15+</div>
+                        <div class="hero-stat-lbl">Showrooms</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img class="hero-car-img" src="civic.jfif"
+                    alt="Luxury Car"
+                    onerror="this.src='https://placehold.co/600x400/0d1220/ff5e1a?text=VELOCITY+VAULT'">
+                <div class="hero-float-badge">
+                    <div class="num">617</div>
+                    <div class="lbl">Horsepower</div>
+                </div>
+                <div class="hero-float-badge2">
+                    <div class="num">0% EMI</div>
+                    <div class="lbl">Available Now</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+        <div class="marquee-inner" id="marqueeInner">
+            <span>PERFORMANCE REDEFINED</span><span>LUXURY EXPERIENCE</span><span>DOORSTEP DELIVERY</span><span>0%
+                FINANCE</span><span>5 YEAR WARRANTY</span><span>PREMIUM SELECTION</span><span>FREE TEST
+                DRIVE</span><span>24/7 SUPPORT</span>
+            <span>PERFORMANCE REDEFINED</span><span>LUXURY EXPERIENCE</span><span>DOORSTEP DELIVERY</span><span>0%
+                FINANCE</span><span>5 YEAR WARRANTY</span><span>PREMIUM SELECTION</span><span>FREE TEST
+                DRIVE</span><span>24/7 SUPPORT</span>
+        </div>
+    </div>
+
+    <!-- CARS SECTION -->
+    <section id="cars" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Our Fleet</div>
+                <h2 class="section-title">LATEST <span class="accent">ARRIVALS</span></h2>
+                <p class="section-sub">Hand-picked performance and luxury vehicles ready for your next adventure.</p>
+            </div>
+            <div class="filter-tabs reveal">
+                <button class="filter-tab active" data-cat="all">All Cars</button>
+                <button class="filter-tab" data-cat="sports">Sports</button>
+                <button class="filter-tab" data-cat="luxury">Luxury</button>
+                <button class="filter-tab" data-cat="electric">Electric</button>
+                <button class="filter-tab" data-cat="suv">SUV</button>
+            </div>
+            <div class="cars-grid" id="carsGrid"></div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-icon"><i class="fas fa-car"></i></div>
+                    <div class="stat-num">500+</div>
+                    <div class="stat-lbl">Cars Sold</div>
+                </div>
+                <div class="stat-card reveal delay-1">
+                    <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                    <div class="stat-num">98%</div>
+                    <div class="stat-lbl">Happy Clients</div>
+                </div>
+                <div class="stat-card reveal delay-2">
+                    <div class="stat-icon"><i class="fas fa-headset"></i></div>
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-lbl">Support</div>
+                </div>
+                <div class="stat-card reveal delay-3">
+                    <div class="stat-icon"><i class="fas fa-store"></i></div>
+                    <div class="stat-num">15+</div>
+                    <div class="stat-lbl">Showrooms</div>
+                </div>
+                <div class="stat-card reveal delay-4">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-num">12</div>
+                    <div class="stat-lbl">Awards Won</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="process" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Simple Steps</div>
+                <h2 class="section-title">HOW IT <span class="accent">WORKS</span></h2>
+                <p class="section-sub">Get behind the wheel of your dream car in 4 simple steps.</p>
+            </div>
+            <div class="process-steps">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <h4>Browse & Choose</h4>
+                    <p>Explore our premium fleet online or visit any showroom near you.</p>
+                </div>
+                <div class="step reveal delay-1">
+                    <div class="step-num">02</div>
+                    <h4>Book Test Drive</h4>
+                    <p>Schedule a free test drive at your home or our showroom — no commitment.</p>
+                </div>
+                <div class="step reveal delay-2">
+                    <div class="step-num">03</div>
+                    <h4>Finance & Approve</h4>
+                    <p>Get instant EMI approval with 0% interest options tailored for you.</p>
+                </div>
+                <div class="step reveal delay-3">
+                    <div class="step-num">04</div>
+                    <h4>Drive Home!</h4>
+                    <p>Your car is delivered right to your doorstep with all paperwork handled.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Why Choose Us</div>
+                <h2 class="section-title">PREMIUM <span class="accent">EXPERIENCE</span></h2>
+                <p class="section-sub">We don't just sell cars — we craft journeys and elevate lifestyles.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h4>Performance Tuned</h4>
+                    <p>Every vehicle is inspected and tuned for maximum performance, safety, and driving pleasure.</p>
+                </div>
+                <div class="feature-card reveal delay-1">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>5-Year Warranty</h4>
+                    <p>Our comprehensive warranty covers up to 100,000 km with zero hidden costs.</p>
+                </div>
+                <div class="feature-card reveal delay-2">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h4>24/7 Concierge</h4>
+                    <p>Round-the-clock dedicated support for every owner — from delivery to servicing.</p>
+                </div>
+                <div class="feature-card reveal delay-3">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h4>Flexible Finance</h4>
+                    <p>0% interest EMI plans, instant approvals, and options starting from just 10% down payment.</p>
+                </div>
+                <div class="feature-card reveal delay-4">
+                    <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                    <h4>Free Delivery</h4>
+                    <p>Nationwide doorstep delivery — your car arrives fully inspected, cleaned, and fueled.</p>
+                </div>
+                <div class="feature-card reveal delay-5">
+                    <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h4>Easy Trade-In</h4>
+                    <p>Trade your existing vehicle at the best market value with zero hassle paperwork.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINANCING -->
+    <section id="financing" class="section">
+        <div class="container">
+            <div class="fin-grid">
+                <div class="fin-content reveal-left">
+                    <div class="section-tag">EMI Calculator</div>
+                    <h3>EASY <span class="accent">FINANCING</span><br>OPTIONS</h3>
+                    <p>Drive your dream car today with our flexible payment plans. Instant approval with minimal
+                        documentation and guaranteed lowest rates in Pakistan.</p>
+                    <ul class="fin-points">
+                        <li><i class="fas fa-check-circle"></i> 0% interest for first 12 months</li>
+                        <li><i class="fas fa-check-circle"></i> Down payment as low as 10%</li>
+                        <li><i class="fas fa-check-circle"></i> Approval in under 24 hours</li>
+                        <li><i class="fas fa-check-circle"></i> No early repayment penalty</li>
+                        <li><i class="fas fa-check-circle"></i> Insurance included in first year</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" id="finOfferBtn"><i class="fas fa-calculator"></i> Get Finance
+                        Quote</a>
+                </div>
+                <div class="fin-visual reveal-right">
+                    <h4
+                        style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;margin-bottom:20px;color:var(--orange);">
+                        SAMPLE EMI BREAKDOWN</h4>
+                    <div class="fin-row"><span class="fin-label">Car Price</span><span class="fin-val">$89,990</span>
+                    </div>
+                    <div class="fin-row"><span class="fin-label">Down Payment (20%)</span><span
+                            class="fin-val">$17,998</span></div>
+                    <div class="fin-row"><span class="fin-label">Loan Amount</span><span class="fin-val">$71,992</span>
+                    </div>
+                    <div class="fin-row"><span class="fin-label">Interest Rate</span><span class="fin-val highlight">0%
+                            (First Year)</span></div>
+                    <div class="fin-row"><span class="fin-label">Tenure</span><span class="fin-val">60 Months</span>
+                    </div>
+                    <div class="fin-row"><span class="fin-label">Monthly EMI</span><span class="fin-val highlight"
+                            style="font-size:1.3rem;">$1,199/mo</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Reviews</div>
+                <h2 class="section-title">WHAT DRIVERS <span class="accent">SAY</span></h2>
+                <p class="section-sub">Real experiences from real owners across Pakistan.</p>
+            </div>
+            <div class="testimonials-grid" id="testiGrid"></div>
+        </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section id="brands" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Partners</div>
+                <h2 class="section-title">TRUSTED <span class="accent">BRANDS</span></h2>
+            </div>
+            <div class="brands-wrap reveal">
+                <div class="brand-chip">BMW</div>
+                <div class="brand-chip">MERCEDES</div>
+                <div class="brand-chip">AUDI</div>
+                <div class="brand-chip">TESLA</div>
+                <div class="brand-chip">FERRARI</div>
+                <div class="brand-chip">LAMBORGHINI</div>
+                <div class="brand-chip">PORSCHE</div>
+                <div class="brand-chip">TOYOTA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Gallery</div>
+                <h2 class="section-title">OUR <span class="accent">SHOWROOM</span></h2>
+            </div>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item">
+                    <img src="https://cdn.pixabay.com/photo/2018/05/02/09/29/auto-3368094_640.jpg" alt="Gallery 1"
+                        onerror="this.src='https://placehold.co/800x400/0d1220/ff5e1a?text=Showroom'">
+                    <div class="gallery-overlay"><span>Nova RS — Showfloor</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.pixabay.com/photo/2019/02/21/19/00/mercedes-4011569_640.jpg" alt="Gallery 2"
+                        onerror="this.src='https://placehold.co/400x220/0d1220/ff5e1a?text=Luxury'">
+                    <div class="gallery-overlay"><span>Zenith Coupe</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.pixabay.com/photo/2017/11/09/01/49/ford-mustang-2932194_640.jpg"
+                        alt="Gallery 3"
+                        onerror="this.src='https://placehold.co/400x220/0d1220/ff5e1a?text=Performance'">
+                    <div class="gallery-overlay"><span>Dark Horse — Track Day</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.pixabay.com/photo/2021/01/23/18/16/tesla-5942690_640.jpg" alt="Gallery 4"
+                        onerror="this.src='https://placehold.co/400x220/0d1220/ff5e1a?text=Electric'">
+                    <div class="gallery-overlay"><span>Volt Shadow EV</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.pixabay.com/photo/2016/04/01/12/02/car-1300629_640.jpg" alt="Gallery 5"
+                        onerror="this.src='https://placehold.co/400x220/0d1220/ff5e1a?text=Hybrid'">
+                    <div class="gallery-overlay"><span>Aether X1 Hybrid</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter-section">
+        <div class="newsletter-content container">
+            <h2>EXCLUSIVE DEALS AWAIT</h2>
+            <p>Subscribe for early access to new arrivals, flash sales, and VIP offers.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" id="newsletterEmail">
+                <button onclick="subscribeNewsletter()">Subscribe <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCATION -->
+    <section id="location" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Find Us</div>
+                <h2 class="section-title">VISIT OUR <span class="accent">SHOWROOM</span></h2>
+            </div>
+            <div class="loc-grid">
+                <div class="map-wrap reveal-left">
+                    <iframe src="https://maps.google.com/maps?q=Karachi,Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="loc-info reveal-right">
+                    <div class="loc-item">
+                        <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="loc-text">
+                            <strong>Velocity Vault Auto Haus</strong>
+                            <span>Plot 45, Clifton Block 5,<br>Karachi, Pakistan</span>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <div class="loc-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="loc-text">
+                            <strong>Phone & WhatsApp</strong>
+                            <span>+92 300 888 9999<br>+92 21 3456 7890</span>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <div class="loc-icon"><i class="fas fa-clock"></i></div>
+                        <div class="loc-text">
+                            <strong>Opening Hours</strong>
+                            <span>Mon–Sat: 10 AM – 9 PM<br>Sunday: 12 PM – 7 PM</span>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <div class="loc-icon"><i class="fas fa-car-side"></i></div>
+                        <div class="loc-text">
+                            <strong>Facilities</strong>
+                            <span>Free valet parking, VIP lounge,<br>test drive track & café</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Velocity<span>Vault</span></div>
+                <p>Pakistan's most trusted premium car showroom. Where passion meets asphalt and dreams become reality.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-btn" href="#"><i class="fab fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-facebook"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-youtube"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-tiktok"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Fleet</h5>
+                <a href="#">Sports Cars</a>
+                <a href="#">Luxury Sedans</a>
+                <a href="#">Electric Vehicles</a>
+                <a href="#">SUVs & 4x4</a>
+                <a href="#">Convertibles</a>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <a href="#">Test Drive</a>
+                <a href="#">Finance Options</a>
+                <a href="#">Trade-In</a>
+                <a href="#">Servicing</a>
+                <a href="#">Customization</a>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Showrooms</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Velocity Vault. All rights reserved.</p>
+            <p>Privacy Policy · Terms · Sitemap</p>
+        </div>
+    </footer>
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <button class="popup-close" id="closePopup"><i class="fas fa-times"></i></button>
+            <div class="popup-icon"><i class="fas fa-gem"></i></div>
+            <h3 id="popupTitle">LIMITED OFFER!</h3>
+            <p id="popupDesc">Get <strong>$500 off</strong> your first purchase + free ceramic coating + 1-year
+                servicing.</p>
+            <input class="popup-input" type="text" id="popupName" placeholder="Your Full Name">
+            <input class="popup-input" type="email" id="popupEmail" placeholder="Email Address">
+            <input class="popup-input" type="tel" id="popupPhone" placeholder="Phone / WhatsApp Number">
+            <button class="popup-submit" id="popupSubmit">Claim My Offer <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- FLOATING BUTTON -->
+    <button class="float-btn" id="floatBtn" title="Hot Offers"><i class="fas fa-tag"></i></button>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/923443635575?text=Hi%20Velocity%20Vault,%20I%20am%20interested%20in%20your%20cars!"
+        class="whatsapp-btn" title="Chat on WhatsApp - +92 344 363 5575" target="_blank" rel="noopener noreferrer"><i
+            class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // ===== DATA =====
+        const cars = [
+            { name: "Pegasus GT", make: "Velocity Series", price: "$189,900", engine: "4.0L V8 TwinTurbo", power: "617 HP", speed: "3.2s 0-100", cat: "sports", badge: "NEW", img: "https://cdn.pixabay.com/photo/2018/03/29/18/31/car-3273446_640.jpg" },
+            { name: "Aether X1", make: "Hybrid Edition", price: "$112,500", engine: "3.0L e-Hybrid", power: "536 HP", speed: "4.1s 0-100", cat: "luxury", badge: "HOT", img: "https://cdn.pixabay.com/photo/2016/04/01/12/02/car-1300629_640.jpg" },
+            { name: "Nova RS", make: "Track Series", price: "$274,200", engine: "5.2L V10", power: "602 HP", speed: "2.9s 0-100", cat: "sports", badge: "LIMITED", img: "https://cdn.pixabay.com/photo/2018/05/02/09/29/auto-3368094_640.jpg" },
+            { name: "Zenith Coupe", make: "Luxury Line", price: "$89,990", engine: "2.0L Turbo", power: "348 HP", speed: "5.5s 0-100", cat: "luxury", badge: "", img: "https://cdn.pixabay.com/photo/2019/02/21/19/00/mercedes-4011569_640.jpg" },
+            { name: "Dark Horse", make: "Muscle Series", price: "$158,400", engine: "6.2L V8", power: "755 HP", speed: "3.5s 0-100", cat: "sports", badge: "HOT", img: "https://cdn.pixabay.com/photo/2017/11/09/01/49/ford-mustang-2932194_640.jpg" },
+            { name: "Volt Shadow", make: "EV Range", price: "$67,800", engine: "Dual Motor EV", power: "480 HP", speed: "3.8s 0-100", cat: "electric", badge: "ECO", img: "https://cdn.pixabay.com/photo/2021/01/23/18/16/tesla-5942690_640.jpg" },
+            { name: "Apex Titan", make: "SUV Premium", price: "$135,000", engine: "3.5L V6 Hybrid", power: "412 HP", speed: "5.0s 0-100", cat: "suv", badge: "NEW", img: "https://cdn.pixabay.com/photo/2018/03/29/18/31/car-3273446_640.jpg" },
+            { name: "Storm X9", make: "Electric SUV", price: "$94,500", engine: "Triple Motor EV", power: "670 HP", speed: "3.1s 0-100", cat: "electric", badge: "", img: "https://cdn.pixabay.com/photo/2021/01/23/18/16/tesla-5942690_640.jpg" },
+        ];
+
+        const testimonials = [
+            { name: "Ali Hassan", role: "Entrepreneur, Lahore", text: "Velocity Vault completely changed how I think about car buying. From test drive to delivery — absolutely flawless experience. My Pegasus GT is everything I dreamed of!", stars: 5, init: "A" },
+            { name: "Sara Malik", role: "Doctor, Karachi", text: "Best showroom in Pakistan, period. The team was professional, no pressure tactics, and the financing deal was better than anything I found elsewhere. Highly recommend!", stars: 5, init: "S" },
+            { name: "Kamran Raza", role: "CEO, Islamabad", text: "Traded in my old car and got amazing value. The Dark Horse I got is a beast on the road. VelocityVault is the only place I'll ever buy a car from now on.", stars: 5, init: "K" },
+            { name: "Nadia Ahmed", role: "Architect, Lahore", text: "The Volt Shadow EV from here is incredible. Zero emissions, insane performance. The 0% EMI made it so easy. Customer service after purchase is top notch too!", stars: 5, init: "N" },
+            { name: "Omar Sheikh", role: "Investor, Karachi", text: "I've bought 3 cars from here now. Every single time — perfect. The team knows their product and their clients. Truly a premium experience every time.", stars: 5, init: "O" },
+            { name: "Zara Khan", role: "Fashion Designer, DHA", text: "I just love my Zenith Coupe. The showroom itself feels like a luxury experience. They even delivered with a personalized welcome kit. Such attention to detail!", stars: 5, init: "Z" },
+        ];
+
+        // ===== RENDER CARS =====
+        let activeCat = 'all';
+        function renderCars(cat = 'all') {
+            const grid = document.getElementById('carsGrid');
+            const filtered = cat === 'all' ? cars : cars.filter(c => c.cat === cat);
+            grid.innerHTML = '';
+            filtered.forEach((car, i) => {
+                const card = document.createElement('div');
+                card.className = 'car-card reveal';
+                card.style.transitionDelay = (i * 0.07) + 's';
+                card.innerHTML = `
+      ${car.badge ? `<div class="car-badge">${car.badge}</div>` : ''}
+      <div class="car-img-wrap"><img src="${car.img}" alt="${car.name}" loading="lazy" onerror="this.src='https://placehold.co/400x220/0d1220/ff5e1a?text=${encodeURIComponent(car.name)}'"></div>
+      <div class="car-body">
+        <div class="car-make">${car.make}</div>
+        <div class="car-name">${car.name}</div>
+        <div class="car-price">${car.price}</div>
+        <div class="car-specs">
+          <div class="spec"><div class="spec-val">${car.engine}</div><div class="spec-key">Engine</div></div>
+          <div class="spec"><div class="spec-val">${car.power}</div><div class="spec-key">Power</div></div>
+          <div class="spec"><div class="spec-val">${car.speed}</div><div class="spec-key">0-100</div></div>
+        </div>
+        <div class="car-actions">
+          <button class="car-btn car-btn-main enquire-btn" data-car="${car.name}"><i class="fas fa-paper-plane"></i> Enquire</button>
+          <button class="car-btn car-btn-sec"><i class="fas fa-heart"></i> Wishlist</button>
+        </div>
+      </div>`;
+                grid.appendChild(card);
+            });
+            // re-observe
+            document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+            document.querySelectorAll('.enquire-btn').forEach(btn => {
+                btn.addEventListener('click', () => openPopup('🚀 Enquire: ' + btn.dataset.car, 'Tell us your preferred color, trim, and we\'ll call you back within the hour!'));
+            });
+        }
+
+        // ===== RENDER TESTIMONIALS =====
+        function renderTestimonials() {
+            const grid = document.getElementById('testiGrid');
+            testimonials.forEach((t, i) => {
+                const card = document.createElement('div');
+                card.className = 'testi-card reveal';
+                card.style.transitionDelay = (i * 0.1) + 's';
+                card.innerHTML = `
+      <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+      <p class="testi-text">"${t.text}"</p>
+      <div class="testi-person">
+        <div class="testi-avatar">${t.init}</div>
+        <div><div class="testi-name">${t.name}</div><div class="testi-role">${t.role}</div></div>
+      </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== FILTER TABS =====
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderCars(tab.dataset.cat);
+            });
+        });
+
+        // ===== POPUP =====
+        const overlay = document.getElementById('popupOverlay');
+        function openPopup(title = 'LIMITED OFFER!', desc = 'Get <strong>$500 off</strong> your first purchase + free ceramic coating + 1-year servicing.') {
+            document.getElementById('popupTitle').textContent = title;
+            document.getElementById('popupDesc').innerHTML = desc;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePopupFn() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('closePopup').addEventListener('click', closePopupFn);
+        overlay.addEventListener('click', e => { if (e.target === overlay) closePopupFn(); });
+        document.getElementById('popupSubmit').addEventListener('click', () => {
+            const n = document.getElementById('popupName').value.trim();
+            const e = document.getElementById('popupEmail').value.trim();
+            const p = document.getElementById('popupPhone').value.trim();
+            if (!n || !e || !e.includes('@') || !p) { alert('⚠️ Please fill in all details correctly.'); return; }
+            alert(`✅ Thanks ${n}! Our team will contact you at ${p} within 30 minutes.`);
+            closePopupFn();
+            document.getElementById('popupName').value = '';
+            document.getElementById('popupEmail').value = '';
+            document.getElementById('popupPhone').value = '';
+        });
+        document.getElementById('heroOfferBtn')?.addEventListener('click', e => { e.preventDefault(); openPopup('✨ Welcome Offer!'); });
+        document.getElementById('navOfferBtn')?.addEventListener('click', e => { e.preventDefault(); openPopup('🔥 Seasonal Deals'); });
+        document.getElementById('mobileOfferBtn')?.addEventListener('click', e => { e.preventDefault(); openPopup('🎁 Hot Offers'); });
+        document.getElementById('finOfferBtn')?.addEventListener('click', e => { e.preventDefault(); openPopup('💰 Finance Quote', 'Fill in your details and get a custom EMI plan within 2 hours!'); });
+        document.getElementById('floatBtn')?.addEventListener('click', () => openPopup('⚡ Flash Sale — 20% OFF'));
+
+        // ===== HAMBURGER =====
+        const ham = document.getElementById('hamburger');
+        const mob = document.getElementById('mobileMenu');
+        ham.addEventListener('click', () => {
+            ham.classList.toggle('open');
+            mob.classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-menu a').forEach(a => {
+            a.addEventListener('click', () => { ham.classList.remove('open'); mob.classList.remove('open'); });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        function observeAll() { document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el)); }
+
+        // ===== NEWSLETTER =====
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value.trim();
+            if (!email || !email.includes('@')) { alert('Please enter a valid email!'); return; }
+            alert(`🎉 Subscribed! Watch your inbox for exclusive deals.`);
+            document.getElementById('newsletterEmail').value = '';
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const id = this.getAttribute('href');
+                if (id === '#' || id === '') return;
+                const el = document.querySelector(id);
+                if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+
+        // ===== NAVBAR SCROLL =====
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            nav.style.background = window.scrollY > 50 ? 'rgba(5,8,16,0.99)' : 'rgba(8,12,20,0.9)';
+        });
+
+        // ===== PRELOADER =====
+        window.addEventListener('load', () => {
+            renderCars();
+            renderTestimonials();
+            observeAll();
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hide');
+                setTimeout(() => document.getElementById('preloader').style.display = 'none', 700);
+            }, 3000);
+            // Welcome popup
+            setTimeout(() => {
+                if (!sessionStorage.getItem('welcomed')) {
+                    openPopup('🚗 Welcome to Velocity Vault!', 'You\'re just one step away from driving your dream. Claim your <strong>$500 welcome bonus</strong> today!');
+                    sessionStorage.setItem('welcomed', '1');
+                }
+            }, 4000);
+        });
+    </script>
+</body>
+
+</html>
